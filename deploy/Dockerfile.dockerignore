@@ -1,0 +1,12 @@
+*
+!coordinator/**
+!verifier/__init__.py
+!verifier/evidence.py
+!policies/example.json
+!deploy/__init__.py
+!deploy/ops.py
+**/__pycache__
+**/*.pyc
+**/.local
+**/.env
+**/*key*

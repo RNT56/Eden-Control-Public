@@ -1,0 +1,161 @@
+/* Form controls keep their native value, size and validation. */
+:root {
+  --choice-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6' stroke='%23555f5a' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --choice-edge: color-mix(in srgb, var(--ink) 16%, transparent);
+  --choice-shadow: 0 2px 6px #0e201509, 0 14px 40px #0e20151c;
+}
+[data-theme='dark'] {
+  --choice-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6' stroke='%23c9d6ce' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --choice-shadow: 0 8px 36px #0006;
+}
+:is(.main-shell, .mc-dialog, #server-setup, #inspector) select:not([multiple]):not([size]) {
+  appearance: none;
+  background: var(--surface) var(--choice-arrow) right 13px center / 16px 16px no-repeat;
+  border: 1px solid var(--choice-edge);
+  border-radius: 9px;
+  color: var(--ink);
+  min-height: 43px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 9px 39px 9px 13px;
+  line-height: 1.4;
+  font-size: 14px;
+  font-weight: 480;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+:is(.main-shell, .mc-dialog, #server-setup, #inspector) select:disabled {
+  cursor: default;
+  opacity: .63;
+}
+:is(.main-shell, .mc-dialog, #server-setup, #inspector) select:enabled:hover {
+  border-color: color-mix(in srgb, var(--ink) 42%, transparent);
+}
+:is(.main-shell, .mc-dialog, #server-setup, #inspector) select:is(:focus-visible,[aria-expanded=true]) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+:is(.main-shell, #server-setup) .topbar select.tool-select:not([multiple]):not([size]) {
+  font-size: 16px;
+  font-weight: 590;
+  letter-spacing: -.025em;
+  max-width: calc(100% - 134px);
+  border-color: transparent;
+  background-color: transparent;
+  background-position: right 8px center;
+  padding-inline: 8px 30px;
+  field-sizing: content;
+}
+:is(.main-shell, #server-setup) .topbar select.tool-select:is(:hover,[aria-expanded=true]):enabled {
+  background-color: var(--surface-2);
+}
+.main-shell select[aria-expanded=true]:enabled,
+.mc-dialog select[aria-expanded=true]:enabled,
+#server-setup select[aria-expanded=true]:enabled,
+#inspector select[aria-expanded=true]:enabled {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m3.5 10 4.5-4.5 4.5 4.5' stroke='%23748a80' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.choice-list, .main-shell .project-options, .main-shell .project-browser[popover], #environment #host-list {
+  border: 1px solid var(--choice-edge);
+  border-radius: 13px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 5px;
+  box-shadow: var(--choice-shadow);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding: 5px;
+}
+.choice-layer {
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.choice-list {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+  overflow-x: hidden;
+  outline: none;
+  touch-action: pan-y;
+  font: 460 14px/1.4 var(--font);
+  letter-spacing: -.012em;
+}
+.choice-list [role=option] {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  position: relative;
+  min-height: 39px;
+  cursor: pointer;
+  padding: 8px 34px 8px 11px;
+  border-radius: 8px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.choice-list [role=option] > svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+.choice-list [aria-disabled=true] {
+  opacity: .55;
+  cursor: default;
+}
+.choice-list [aria-selected=true] { color: var(--accent); font-weight: 570; }
+.choice-list [aria-selected=true]::after {
+  content: '';
+  position: absolute;
+  right: 15px;
+  width: 6px;
+  height: 11px;
+  transform: translateY(-2px) rotate(45deg);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+}
+.choice-list .is-active,
+#environment #host-options button:is(:hover,[aria-pressed=true]),
+.main-shell .project-browser[popover] .mc-project-choice:is(:hover,.selected),
+.main-shell .project-options :is(button:enabled,a):hover {
+  background-color: var(--accent-soft);
+  color: var(--ink);
+}
+#environment #host-options { margin: 0; }
+#environment #host-options button {
+  min-height: 44px;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 530;
+}
+#environment #host-options small { font-size: 12px; line-height: 1.4; }
+#environment #host-picker { border-radius: 12px; }
+#environment #host-search { margin: 4px; width: calc(100% - 8px); font-size: 16px; }
+.main-shell .project-options :is(.pm-count, .btn) { min-height: 40px; border-radius: 8px; }
+.main-shell .project-browser[popover] .project-search { margin-inline: 6px; }
+.main-shell .project-picker { min-width: 0; border-radius: 6px; }
+.main-shell .project-picker:is(:hover,:focus-visible) { color: var(--accent); }
+.main-shell .pm-list:has(.project-browser:popover-open) .project-picker::after { transform: translateY(2px) rotate(225deg); }
+@media (pointer:coarse) {
+  :is(.main-shell, .mc-dialog, #server-setup, #inspector) select:not([multiple]):not([size]) { font-size: 16px; }
+  .choice-list [role=option] { font-size: 16px; min-height: 46px; }
+}
+@media (forced-colors:active) {
+  :is(.main-shell, .mc-dialog, #server-setup, #inspector) select:not([multiple]):not([size]) { appearance: auto; background-image: none; }
+  .choice-list .is-active { outline: 2px solid Highlight; outline-offset: -2px; }
+  .choice-list { border: 1px solid CanvasText; }
+}

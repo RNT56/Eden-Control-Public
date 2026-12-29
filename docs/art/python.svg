@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="24" viewBox="0 0 107 24" role="img">
+  <title>Python 3.10 or later</title>
+  <rect x=".5" y=".5" width="106" height="23" rx="6" fill="#caefdd" stroke="#8ac4ae"/>
+  <path d="m11 8-4 4 4 4m7-8 4 4-4 4M16 6l-3 12" stroke="#186747" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" fill="none"/>
+  <text x="28" y="16.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#094835">Python 3.10+</text>
+</svg>

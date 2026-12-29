@@ -1,0 +1,43 @@
+{
+  "repository": "example/sample-web",
+  "repository_id": 1,
+  "version": "text-example-v1",
+  "base": "main",
+  "base_sha": "7ce57ee9d6ffbd78ba3876d0595d01634c620220",
+  "flow_pin": "0000000000000000000000000000000000000000",
+  "issues": [],
+  "authorized_actors": [],
+  "release_owner": "fixture-owner",
+  "reviewers": [],
+  "risk": "bounded-text",
+  "classification": "synthetic-only",
+  "effects": [
+    "offline-test"
+  ],
+  "allowed_paths": [
+    "message.txt"
+  ],
+  "acceptance": [
+    "message-matches"
+  ],
+  "test_profiles": [
+    "greeting"
+  ],
+  "required_checks": {
+    "greeting": [
+      "message-matches"
+    ]
+  },
+  "release_checks": {
+    "review": [
+      "independent-review"
+    ]
+  },
+  "branch_enforced": false,
+  "trigger": "manual-only",
+  "paid_budget_cents": 0,
+  "runners": [],
+  "max_tree_bytes": 1048576,
+  "max_files": 1,
+  "max_changed_lines": 2
+}

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="264" viewBox="0 0 1120 264" role="img" aria-labelledby="name description">
+  <title id="name">Eden-Control</title>
+  <desc id="description">A local operations console. A workstation, server rack and evidence vault sit on three connected garden islands.</desc>
+  <defs>
+    <linearGradient id="forest" x2="1" y2=".35">
+      <stop stop-color="#092b28"/>
+      <stop offset="1" stop-color="#115346"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#4adea4" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#4adea4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="56" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 0 56 28M56 0 0 28" fill="none" stroke="#90e4bd" stroke-width=".65" opacity=".17"/>
+      <circle r="1.7" cx="28" cy="14" fill="#b9f4d0" opacity=".23"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1120" height="264" rx="22"/></clipPath>
+    <g id="island" stroke-linejoin="round">
+      <path fill="#092f2b" opacity=".6" d="M-104 32 0-19 104 32 0 83Z"/>
+      <path fill="#439e7c" d="M-104 0 0 51V73L-104 22Z"/>
+      <path fill="#1b6658" d="M104 0 0 51V73L104 22Z"/>
+      <path fill="#97dec3" stroke="#baf4c8" stroke-width="1.5" d="M-104 0 0-51 104 0 0 51Z"/>
+      <path fill="#d0edb9" d="M-98 0 0-48 98 0 0 48Z"/>
+      <path d="M-104 7 0 58 104 7" fill="none" stroke="#a2e3bf" stroke-width="2" opacity=".7"/>
+      <path d="M-78 20v10m7-7v10M77 20v10m-7-7v10" stroke="#0f5344" stroke-width="3"/>
+      <path d="M-18 54v4m5-2v4m5-1v4" stroke="#ffe29a" stroke-width="2.5"/>
+    </g>
+    <g id="pine">
+      <path d="M-14 1 4-6 28-2 4 5Z" fill="#5a9a72" opacity=".6"/>
+      <path stroke="#79593e" stroke-width="4" d="M0 1v-14"/>
+      <path d="M0-49 14-13 0-6-14-13Z" fill="#14735c"/>
+      <path d="M0-49 0-6-14-13Z" fill="#2b9b70"/>
+      <path d="M0-54 11-27 0-21-11-27Z" fill="#37ae7e"/>
+      <path d="M0-54 0-21-11-27Z" fill="#77d291"/>
+    </g>
+    <g id="bay">
+      <path fill="#246453" d="M-30 0 32 30V42L-30 12Z"/>
+      <path d="M-26 4-12 11M-26 7-12 14" stroke="#6da78b" stroke-width="1.8"/>
+      <path d="M-9 12 13 23M-9 15 13 26" stroke="#123f37" stroke-width="2"/>
+      <ellipse cx="22" cy="31" rx="2.5" ry="3" fill="#86f5b1"/>
+      <ellipse cx="28" cy="34" rx="1.4" ry="1.8" fill="#ffdc72"/>
+    </g>
+    <g id="spark" fill="#ffe198"><path d="M0-7 1.7-1.6 7 0 1.7 1.6 0 7-1.7 1.6-7 0-1.7-1.6Z"/></g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1120" height="264" fill="url(#forest)"/>
+    <ellipse cx="832" cy="132" rx="330" ry="236" fill="url(#sun)"/>
+    <path d="M430 264 958 0H1120V264Z" fill="url(#grid)"/>
+    <g fill="none" stroke="#a8eac2" stroke-width="1" opacity=".2">
+      <path d="M-33 195 88 255H330L486 333M-33 206 88 266H330L486 344M304-43 497 53H610L766-25M316-43 509 53" />
+      <path d="M1054 186 1122 220M1075 184 1120 206M467 248 563 200H588M482 254 578 206H603"/>
+      <circle cx="610" cy="53" r="3"/><circle cx="588" cy="200" r="3"/>
+    </g>
+    <g transform="translate(53 59)">
+      <path d="M1 3Q20 1 21 21Q3 22 1 3M32 2Q32 13 24 13Q21 3 32 2" fill="#82e2ad"/>
+      <text x="46" y="18" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="600" letter-spacing="3.1" fill="#9ae2be">LOCAL OPERATIONS CONSOLE</text>
+    </g>
+    <text x="48" y="162" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700" letter-spacing="-4" fill="#fffdf0">Eden<tspan fill="#acdfb6">-</tspan>Control</text>
+    <g fill="#c6ead5" font-family="Arial, Helvetica, sans-serif" font-size="23">
+      <text x="55" y="207">Servers</text><text x="174" y="207">Projects</text><text x="298" y="207">Change review</text>
+      <circle cx="151" cy="199" r="3" fill="#fed986"/><circle cx="275" cy="199" r="3" fill="#fed986"/>
+    </g>
+    <g fill="none" stroke-linejoin="round">
+      <path d="M486 222 561 185H640L840 85 1026 178 1130 126M599-28 721 33 840 85M831 86 1090-43" stroke="#083f38" stroke-width="10"/>
+      <path d="M486 222 561 185H640L840 85 1026 178 1130 126M599-28 721 33 840 85M831 86 1090-43" stroke="#75c799" stroke-width="2.5"/>
+      <path d="M486 222 561 185H640L840 85 1026 178 1130 126" stroke="#fff1bc" stroke-width="3.5" stroke-dasharray="16 64"/>
+    </g>
+    <g fill="#fadb8a" stroke="#174d3d" stroke-width="3">
+      <circle cx="561" cy="185" r="5"/><circle cx="743" cy="134" r="5"/><circle cx="940" cy="135" r="5"/><circle cx="721" cy="33" r="5"/>
+    </g>
+    <g transform="translate(839 130)">
+      <use href="#island" transform="scale(1.11)"/>
+      <use href="#pine" transform="translate(-69 -4) scale(1.16)"/>
+      <use href="#pine" transform="translate(-85 5) scale(.7)"/>
+      <path d="M-48 2 12-29 85-1 23 32Z" fill="#679f7f"/>
+      <path d="M-42-82 29-48V30L-42-4Z" fill="#fffce9"/>
+      <path d="M29-48 69-68V10L29 30Z" fill="#a2c6af"/>
+      <path d="M-42-82-2-102 69-68 29-48Z" fill="#edf6da"/>
+      <path d="M-42-82 29-48 69-68" fill="none" stroke="#fff" stroke-width="2.4"/>
+      <path d="M38-43 60-54M38-38 60-49M38-33 60-44" stroke="#59927f" stroke-width="2.5"/>
+      <g transform="translate(-7 -74)">
+        <use href="#bay"/><use href="#bay" y="16"/><use href="#bay" y="32"/><use href="#bay" y="48"/>
+      </g>
+      <path d="M-23-80-2-91 48-67 27-56Z" fill="#b5dac2"/>
+      <path d="M-9-79 14-82 33-68 8-66Z" fill="#1c9875"/>
+      <path d="M-9-79 14-82 10-74Z" fill="#80dca0"/>
+      <path d="M-9-79 10-74 8-66Z" fill="#0c6256"/>
+      <use href="#pine" transform="translate(79 10) scale(.8)"/>
+      <use href="#pine" transform="translate(-48 16) scale(.57)"/>
+      <use href="#pine" transform="translate(-31 26) scale(.43)"/>
+    </g>
+    <g transform="translate(645 178) scale(.82)">
+      <use href="#island"/>
+      <use href="#pine" transform="translate(-75 4) scale(.84)"/>
+      <path fill="#699f7c" d="M-61 8-15-16 68 2 10 32Z"/>
+      <path fill="#4a8f77" d="M-28 3 7 20 34 7-1-10Z"/>
+      <path fill="#6ba68b" d="M-5-26 12-18 12 11-5 3Z"/>
+      <path fill="#fffbe7" d="M-48-76 38-35V16L-48-25Z"/>
+      <path fill="#bddbc0" d="M-48-76-39-81 47-40 38-35Z"/>
+      <path fill="#78af92" d="M38-35 47-40V11L38 16Z"/>
+      <path fill="#123d36" d="M-43-68 33-32V7L-43-29Z"/>
+      <path d="M-35-55-27-45-35-43M-22-37-4-29" fill="none" stroke="#8bf5bc" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M-35-35-1-19" stroke="#d8c276" stroke-width="2"/>
+      <path d="M-48-3 4 22-10 29-62 4Z" fill="#fffce9"/>
+      <path d="M-46 2-11 19M-50 4-15 21" stroke="#82b094" stroke-width="2"/>
+      <use href="#pine" transform="translate(68 5) scale(.95)"/>
+      <use href="#pine" transform="translate(51 16) scale(.54)"/>
+    </g>
+    <g transform="translate(1020 169) scale(.74)">
+      <use href="#island"/><use href="#pine" transform="translate(-70 5)"/>
+      <path fill="#79ac86" d="M-38 8 19-17 74 11 19 34Z"/>
+      <path fill="#fff9dc" d="M-40-56 14-30V27L-40 1Z"/>
+      <path fill="#b0d1ad" d="M14-30 64-55V2L14 27Z"/>
+      <path fill="#d19e50" d="M-43-63 14-35V-23L-43-51Z"/>
+      <path fill="#ac743f" d="M14-35 67-62V-50L14-23Z"/>
+      <path fill="#ffe198" d="M-43-63 10-90 67-62 14-35Z"/>
+      <path fill="#f4cf77" d="M-24-64 8-80 46-61 14-45Z"/>
+      <path d="M-9-64 6-57 26-67" stroke="#245e4b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M-21-23-4-15" stroke="#246453" stroke-width="6" stroke-linecap="round"/>
+      <use href="#pine" transform="translate(58 15) scale(.65)"/>
+    </g>
+    <use href="#spark" transform="translate(581 106)"/><use href="#spark" transform="translate(951 64) scale(1.4)"/>
+    <use href="#spark" transform="translate(759 218) scale(.65)"/><use href="#spark" transform="translate(1078 55) scale(.75)"/>
+  </g>
+</svg>

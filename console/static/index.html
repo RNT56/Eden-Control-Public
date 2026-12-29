@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f7f2" />
+    <title>Eden Control</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%230e4636'/%3E%3Cpath d='M10 10Q27 9 28 27Q11 28 10 10M29 10Q29 19 23 19Q20 11 29 10' fill='%23bbefd1'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="stylesheet" href="/static/replay.css" />
+    <link rel="stylesheet" href="/static/mission.css" />
+    <link rel="stylesheet" href="/static/environment.css" />
+    <link rel="stylesheet" href="/static/atlas.css" />
+    <link rel="stylesheet" href="/static/servers.css" />
+    <link rel="stylesheet" href="/static/threats.css" />
+    <link rel="stylesheet" href="/static/workspaces.css" />
+    <link rel="stylesheet" href="/static/navigation.css" />
+    <link rel="stylesheet" href="/static/choices.css" />
+    <script defer src="/static/choices.js"></script>
+    <script type="module" src="/static/environment.js"></script>
+    <script defer src="/static/app.js"></script>
+    <script defer src="/static/auth.js"></script>
+  </head>
+  <body>
+    <div id="environment" role="main" aria-label="Eden interactive environment">
+      <div id="world-backdrop"></div>
+      <canvas
+        id="world"
+        aria-label="Interactive infrastructure. Drag to orbit, scroll to zoom, shift-drag to pan. Use the named stations to inspect components."
+        tabindex="0"
+      ></canvas>
+      <svg
+        id="atlas"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="Flat infrastructure map"
+        role="group"
+        inert
+      ></svg>
+      <div id="station-labels"></div>
+      <div id="world-brand">
+        <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+          <rect width="36" height="36" rx="12" fill="#115b4c" />
+          <path d="M7 9Q22 9 22 24Q7 24 7 9" fill="#ebffe6" />
+          <path d="M28 7Q28 17 21 17Q21 7 28 7" fill="#9df1b8" />
+          <path d="M11 25Q19 25 20 30Q12 30 11 25" fill="#77cda1" />
+        </svg>
+        <span>Eden <b>Control</b></span>
+      </div>
+      <div id="mode-switch" role="group" aria-label="Environment view">
+        <button id="mode-3d" title="Spatial view · F" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10" /></svg
+          >3D
+        </button>
+        <button id="mode-flat" title="Flat view · F" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg
+          >Flat
+        </button>
+      </div>
+      <div id="world-actions"></div>
+      <div id="world-loading">Opening environment…</div>
+      <div id="refresh-notice" role="status" hidden></div>
+      <div id="world-tooltip" role="tooltip" hidden></div>
+      <aside id="inspector" hidden aria-label="Selected component"></aside>
+      <nav id="world-dock" aria-label="Eden tools"></nav>
+      <div id="camera-tools" aria-label="Camera"></div>
+      <div id="server-menu">
+        <button id="host-picker" aria-expanded="false" aria-controls="host-list" type="button">
+          <span id="host-name">Servers</span><span id="world-status"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" /></svg>
+        </button>
+        <button
+          id="connections"
+          type="button"
+          aria-label="Inspect connections"
+          title="Inspect connections"
+        ></button>
+        <button id="add-server" type="button" aria-label="Add server" title="Add server">
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          >
+            <path d="M5 12h14M12 5v14" />
+          </svg>
+        </button>
+        <div id="host-list" hidden>
+          <input type="search" id="host-search" placeholder="Find a server" aria-label="Filter servers" hidden />
+          <small id="host-empty" role="status" hidden>No matching servers</small>
+          <div id="host-options"></div>
+        </div>
+      </div>
+    </div>
+    <dialog id="server-setup" aria-labelledby="setup-title"></dialog>
+    <button id="leave-tool" aria-label="Return to environment" tabindex="-1"></button>
+
+    <div class="main-shell">
+      <a class="skip-link" href="#page-view">Skip to content</a>
+      <header class="topbar">
+        <div class="topbar-left">
+          <a class="return-home" href="#overview" aria-label="Return to environment"
+             title="Environment"><svg viewBox="0 0 36 36" width="31" height="31" aria-hidden="true">
+              <path d="M10 10Q27 9 28 27Q11 28 10 10M29 10Q29 19 23 19Q20 11 29 10" fill="currentColor"/>
+            </svg></a
+          >
+        </div>
+        <nav class="tool-nav" aria-label="Workspaces"></nav>
+        <select class="tool-select" aria-label="Switch workspace"></select>
+        <div class="topbar-right">
+          <button class="command-trigger" id="command-trigger" type="button" aria-label="Find anything" aria-haspopup="dialog">
+            <span data-icon="search"></span><span>Find anything</span><kbd>⌘ K</kbd></button
+          ><span class="private-indicator"><span data-icon="lock"></span>Local access</span
+          ><button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+            <span data-icon="moon"></span></button
+          ><span class="operator-avatar" title="Local operator">O</span>
+        </div>
+      </header>
+      <main id="page-view" tabindex="-1">
+        <div class="initial-loader">
+          <span class="loading-mark"></span>
+          <h1>Opening your workspace</h1>
+          <p>Establishing the private local connection.</p>
+        </div>
+      </main>
+    </div>
+    <dialog class="command-dialog" id="command-dialog" aria-labelledby="command-title">
+      <form method="dialog" class="command-search">
+        <span data-icon="search"></span
+        ><label class="sr-only" id="command-title" for="command-search">Search workspace</label
+        ><input id="command-search" role="combobox" aria-controls="command-results" aria-expanded="true" aria-autocomplete="list" autocomplete="off" placeholder="Find a tool or action" /><button
+          class="keycap"
+          value="cancel"
+          aria-label="Close command palette"
+        >
+          Esc
+        </button>
+      </form>
+      <div class="command-label" role="status"></div>
+      <div id="command-results" class="command-results" role="listbox" aria-label="Commands"></div>
+      <div class="command-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span>
+      </div>
+    </dialog>
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  </body>
+</html>

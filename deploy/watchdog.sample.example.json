@@ -1,0 +1,16 @@
+{
+  "heartbeat_at": null,
+  "backup_at": null,
+  "restore_at": null,
+  "disk_available": null,
+  "required_free_disk_bytes": null,
+  "state_bytes": null,
+  "blocked_queue_age_seconds": null,
+  "lease_age_seconds": null,
+  "orphaned_previews": null,
+  "public_check_failures": null,
+  "unexpected_restarts": null,
+  "cost_limit_ok": null,
+  "evidence_integrity": null,
+  "credential_incident": null
+}

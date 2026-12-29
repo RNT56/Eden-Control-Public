@@ -1,0 +1,11 @@
+{
+  "schema": "eden.operator-preflight/v1",
+  "peak_overlap": {
+    "observed": false,
+    "required_workloads": [],
+    "definition_sha256": null,
+    "peak_disk_increment_bytes": null,
+    "min_available_memory_bytes": null
+  },
+  "records": {}
+}

@@ -1,0 +1,39 @@
+name: eden-control
+services:
+  coordinator:
+    image: ${EDEN_IMAGE:?Set a reviewed immutable image reference including @sha256}
+    user: "10001:10001"
+    command: ["python3", "-m", "coordinator", "serve"]
+    init: true
+    restart: unless-stopped
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 0.5
+    mem_limit: 256m
+    memswap_limit: 256m
+    pids_limit: 64
+    stop_grace_period: 30s
+    environment:
+      EDEN_DB: /state/eden.sqlite3
+      EDEN_READ_ONLY: ${EDEN_READ_ONLY:-1}
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - eden-state:/state
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16777216,uid=10001,gid=10001,mode=0700
+    healthcheck:
+      test: [CMD, python3, -m, coordinator, status]
+      interval: 60s
+      timeout: 10s
+      retries: 2
+      start_period: 30s
+    logging:
+      driver: local
+      options:
+        max-size: 5m
+        max-file: "2"
+volumes:
+  eden-state:

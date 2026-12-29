@@ -1,0 +1,781 @@
+/* Signal colors are reserved for fresh readings. */
+#environment [data-risk] {
+  --risk: var(--world-soft);
+}
+#environment [data-risk='quiet'] {
+  --risk: #16705a;
+}
+#environment [data-risk='watch'],
+#environment [data-risk='lost'] {
+  --risk: #9b6007;
+}
+#environment [data-risk='high'] {
+  --risk: #bb4225;
+}
+#environment [data-risk='critical'] {
+  --risk: #ba2450;
+}
+[data-theme='dark'] #environment [data-risk='quiet'] {
+  --risk: #82e0ba;
+}
+[data-theme='dark'] #environment [data-risk='watch'],
+[data-theme='dark'] #environment [data-risk='lost'] {
+  --risk: #ffca76;
+}
+[data-theme='dark'] #environment [data-risk='high'] {
+  --risk: #ff987c;
+}
+[data-theme='dark'] #environment [data-risk='critical'] {
+  --risk: #ff80a0;
+}
+#world-actions #scene-guard[data-risk] {
+  color: var(--risk);
+}
+#world-actions #scene-guard[data-risk]:not([data-risk='unknown'])::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  right: 0;
+  top: 0;
+  background: var(--risk);
+  border: 2px solid var(--surface);
+}
+#world-actions #scene-guard[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--glass) 90%, var(--risk));
+  box-shadow:
+    0 0 0 2px var(--risk),
+    var(--world-shade);
+}
+#world-actions #scene-guard[aria-pressed='true']::before {
+  display: none;
+}
+.station-label[data-risk] {
+  color: var(--risk);
+  border-color: currentColor;
+}
+.station-label[data-risk]::after {
+  content: attr(data-risk);
+  font-size: 0.8em;
+  margin-left: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 700;
+}
+.station-label[data-preview]::after {
+  content: 'Test · ' attr(data-risk);
+}
+#atlas .guard-bank,
+#atlas .guard-orbit {
+  display: none;
+  pointer-events: none;
+}
+#atlas [data-signal] .guard-bank {
+  display: block;
+}
+#atlas [data-signal='watch'] {
+  --center-lens: #ffcb48;
+  --outer-lens: #416761;
+  --band: #d68b1a;
+}
+#atlas [data-signal='high'] {
+  --center-lens: #416761;
+  --outer-lens: #ff7942;
+  --band: #ef5c33;
+}
+#atlas [data-signal='critical'] {
+  --center-lens: #ffbcc1;
+  --outer-lens: #ff3c64;
+  --band: #f32959;
+}
+#atlas [data-signal] [data-box] .atlas-pod {
+  stroke: var(--band);
+  stroke-width: 1.65;
+}
+#atlas [data-station][data-risk] .guard-orbit {
+  display: block;
+  stroke: var(--risk);
+  stroke-dasharray: 6 5;
+  opacity: 0.9;
+}
+#atlas [data-station][data-risk] .atlas-disc {
+  stroke: var(--risk);
+}
+#atlas [data-station][data-risk] .atlas-label {
+  fill: var(--risk);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.tool-open)
+    #environment[data-view='flat']:not(.motion-off)
+    :is([data-signal='high'], [data-signal='critical'])
+    .guard-orbit {
+    animation: guard-rotate 6s linear infinite;
+  }
+  body:not(.tool-open) #environment[data-view='flat']:not(.motion-off) [data-signal='high'] .guard-master {
+    animation: guard-breathe 2.45s ease-in-out infinite;
+  }
+  body:not(.tool-open)
+    #environment[data-view='flat']:not(.motion-off)
+    [data-signal='critical']
+    .guard-master {
+    animation: guard-breathe 1.65s ease-in-out infinite;
+  }
+}
+@keyframes guard-breathe {
+  50% {
+    opacity: 0.62;
+  }
+}
+@keyframes guard-rotate {
+  to {
+    stroke-dashoffset: -66;
+  }
+}
+#inspector .guard-chip,
+#inspector .guard-locate {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  font-size: 13px;
+  min-height: 40px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  font-weight: 560;
+  background: color-mix(in srgb, var(--sky) 35%, transparent);
+  border-radius: 12px;
+  color: var(--world-ink);
+}
+#inspector .guard-chip b {
+  font-weight: 620;
+  font-size: 12px;
+  margin-left: auto;
+  color: var(--risk);
+}
+#inspector .guard-chip svg {
+  color: var(--risk);
+  width: 18px;
+  height: 18px;
+}
+#inspector .guard-locate {
+  margin: 9px 0;
+  background: transparent;
+  padding: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+#inspector .guard-locate span {
+  font-size: 12px;
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--world-soft);
+}
+#inspector .guard-locate:hover span {
+  text-decoration: underline;
+}
+#environment[data-focused='threats'] #inspector {
+  width: min(360px, calc(100vw - 42px));
+  font-variant-numeric: tabular-nums;
+}
+#environment[data-focused='threats'] .inspect-title button[data-close] {
+  font-size: 21px;
+}
+#inspector .guard-hosts {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  max-height: 105px;
+  overflow: auto;
+  margin: 14px 0 0;
+}
+#inspector [data-guard] {
+  background: color-mix(in srgb, var(--sky) 38%, transparent);
+  color: var(--world-ink);
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 560;
+  border: none;
+}
+#inspector .guard-hosts button {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#inspector .guard-hosts b {
+  color: var(--risk);
+  margin-left: 4px;
+}
+#inspector [data-guard][aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1.4px var(--world-soft);
+}
+#inspector [data-guard]:hover,
+#inspector .guard-chip:hover {
+  background: var(--surface);
+}
+#inspector .guard-intro .guard-primary {
+  background: #146553;
+  color: white;
+  padding: 11px 15px;
+  font-size: 13px;
+}
+#inspector .guard-intro .guard-primary:disabled {
+  border: none;
+  border-radius: 12px;
+  opacity: 0.48;
+  cursor: default;
+}
+#inspector [data-guard].guard-primary:hover {
+  background: #0d493b;
+}
+#inspector .guard-intro {
+  padding: 20px 8px 8px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+}
+#inspector .guard-intro svg {
+  margin: 0 auto;
+  width: 50px;
+  height: 50px;
+  stroke-width: 1.2;
+  color: var(--accent);
+}
+#inspector .guard-intro h3 {
+  margin: 8px 0;
+  letter-spacing: -0.03em;
+  font-size: 19px;
+}
+#inspector .guard-intro small {
+  display: block;
+  font-size: 11px;
+  margin: 10px 0 0;
+}
+#inspector .guard-test {
+  margin: 14px 0 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: left;
+}
+#inspector .guard-test header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#inspector .guard-test header span {
+  font-size: 11px;
+  color: var(--world-soft);
+}
+#inspector .guard-test div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-top: 9px;
+}
+#inspector .guard-test [data-guard] {
+  color: var(--risk);
+  padding: 8px 2px;
+}
+#inspector .guard-test [aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1.4px var(--risk);
+  background: color-mix(in srgb, var(--risk) 9%, var(--surface));
+}
+#inspector .guard-test p {
+  margin: 7px 0 0;
+  font-size: 11.5px;
+}
+#inspector .guard-test [data-guard='test-stop'] {
+  margin-top: 6px;
+  padding: 6px 12px;
+  color: var(--world-ink);
+}
+#inspector .guard-summary .guard-scope {
+  font-size: 11.5px;
+  color: var(--world-soft);
+}
+#inspector .guard-summary {
+  border-radius: 16px;
+  padding: 13px 15px;
+  background: color-mix(in srgb, var(--risk) 8%, var(--glass));
+  border: 1px solid color-mix(in srgb, var(--risk) 25%, transparent);
+}
+#inspector .guard-summary div,
+#inspector .guard-counts header,
+#inspector .guard-chart header,
+#inspector .guard-axis,
+#inspector .guard-sources div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+#inspector .guard-summary strong {
+  font-size: 18px;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  color: var(--risk);
+}
+#inspector .guard-summary p {
+  font-size: 12.5px;
+  margin: 6px 0 0;
+}
+#inspector .guard-summary small {
+  font-size: 11.5px;
+}
+#inspector .guard-summary b {
+  font-size: 13px;
+  display: block;
+  margin-top: 8px;
+}
+#inspector .guard-counts,
+#inspector .guard-chart {
+  margin-top: 16px;
+}
+#inspector .guard-counts header,
+#inspector .guard-chart header {
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+#inspector .guard-line {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1.8fr 1fr 30px;
+  align-items: center;
+  padding: 4px 0;
+  font-size: 12px;
+  color: var(--world-soft);
+}
+#inspector .guard-line b {
+  color: var(--risk);
+  text-align: right;
+}
+#inspector .guard-line i {
+  height: 4px;
+  background: var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+}
+#inspector .guard-line em {
+  background: var(--risk);
+  display: block;
+  height: 100%;
+}
+#inspector .guard-chart [data-guard] {
+  padding: 5px 9px;
+  font-size: 11px;
+  margin-left: 4px;
+  border-radius: 7px;
+}
+#inspector .guard-plot {
+  position: relative;
+  background: color-mix(in srgb, var(--sky) 16%, transparent);
+  border-radius: 8px;
+  overflow: hidden;
+}
+#inspector .guard-plot svg {
+  width: 100%;
+  height: 58px;
+  display: block;
+}
+#inspector .guard-plot input {
+  position: absolute;
+  inset: 0;
+  cursor: crosshair;
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  touch-action: pan-y;
+}
+#inspector .guard-plot:focus-within {
+  outline: var(--focus-ring);
+}
+#inspector .guard-plot::after {
+  content: '';
+  position: absolute;
+  left: var(--pos);
+  height: 100%;
+  width: 1px;
+  background: var(--world-ink);
+  opacity: 0.5;
+  top: 0;
+  pointer-events: none;
+}
+#inspector .guard-axis,
+#inspector .guard-readout {
+  font-size: 11px;
+  color: var(--world-soft);
+  margin: 5px 0;
+}
+#inspector .guard-readout {
+  display: block;
+  line-height: 1.55;
+  min-height: 18px;
+  color: var(--world-ink);
+}
+#inspector .guard-sources {
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+#inspector .guard-sources summary {
+  font-weight: 580;
+  cursor: pointer;
+  margin-bottom: 8px;
+}
+#inspector .guard-sources div {
+  padding: 4px 0;
+}
+#inspector .guard-sources b {
+  font-weight: 560;
+}
+#inspector .guard-sources p {
+  font-size: 12px;
+}
+#environment[data-focused='threats'] #inspector footer {
+  display: flex;
+  padding-top: 0;
+  margin-top: 14px;
+  justify-content: space-between;
+  border: 0;
+}
+#environment[data-focused='threats'] #inspector footer button {
+  justify-content: center;
+  flex: 1;
+}
+#inspector .guard-confirm {
+  padding-top: 7px;
+  text-align: right;
+}
+#inspector .guard-confirm p {
+  text-align: left;
+}
+#inspector .guard-confirm button + button {
+  margin-left: 8px;
+}
+@media (max-width: 640px) {
+  #environment[data-focused='threats'] #inspector {
+    width: auto;
+    max-height: 58dvh;
+  }
+  #mode-switch {
+    left: calc(50% - 49px);
+  }
+}
+@media (max-width: 407px) {
+  #mode-switch {
+    left: calc(50% - 48px);
+  }
+  #mode-switch button {
+    width: 49px;
+    gap: 4px;
+  }
+  #environment #mode-switch svg {
+    display: none;
+  }
+  #world-actions .scene-action {
+    width: 31px;
+    height: 31px;
+    margin-left: 3px;
+  }
+}
+@media (max-width: 335px) {
+  #mode-switch {
+    left: calc(50% - 47px);
+  }
+  #world-actions .scene-action {
+    width: 28px;
+    height: 28px;
+    margin-left: 2px;
+  }
+}
+@media (max-height: 550px) {
+  #environment[data-focused='threats'] #inspector {
+    max-height: calc(100dvh - 80px);
+  }
+}
+
+/* Response options stay inside the selected island's inspector. */
+#inspector :is(.guard-plans, .guard-controls) {
+  text-align: left;
+  border: 1px solid var(--line);
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 14px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#inspector :is(.guard-plans, .guard-controls) header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: space-between;
+}
+#inspector :is(.guard-plans, .guard-controls) small {
+  display: block;
+  font-size: 11px;
+  margin: 3px 0 0;
+  color: var(--world-soft);
+  line-height: 1.45;
+}
+#inspector .guard-plans details {
+  margin: 9px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+#inspector .guard-plans summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-weight: 620;
+}
+#inspector .guard-plans summary::-webkit-details-marker {
+  display: none;
+}
+#inspector .guard-plans summary:before {
+  content: '';
+  height: 24px;
+  width: 3px;
+  flex-shrink: 0;
+  background: var(--risk);
+  border-radius: 5px;
+}
+#inspector .guard-plans summary:after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 0 auto;
+  border-right: 1.5px solid var(--world-soft);
+  border-bottom: 1.5px solid var(--world-soft);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+#inspector .guard-plans details[open] summary:after {
+  transform: rotate(225deg);
+}
+#inspector .guard-plans summary small {
+  font-weight: 450;
+}
+#inspector :is(.guard-plans, .guard-controls) p {
+  margin: 9px 0 2px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+#inspector .guard-plans p b {
+  display: block;
+}
+#inspector .guard-controls,
+#inspector .guard-handoff {
+  background: color-mix(in srgb, var(--sky) 26%, transparent);
+}
+#inspector .guard-handoff {
+  border-radius: 8px;
+  padding: 9px;
+}
+#inspector .guard-handoff a {
+  display: block;
+  margin-top: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+#inspector .guard-controls [data-guard] {
+  margin: 8px 4px 3px 0;
+  padding: 9px;
+  color: var(--world-ink);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+#inspector .guard-controls [data-guard]:hover {
+  box-shadow: inset 0 0 0 1px var(--world-soft);
+}
+#inspector .guard-controls [data-guard='respond-confirm'] {
+  color: white;
+  background: #146553;
+}
+#inspector .guard-review {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+#inspector .guard-controls [role='status'] {
+  color: var(--world-ink);
+  font-weight: 590;
+}
+#inspector .guard-controls [data-guard]:disabled {
+  opacity: 0.55;
+}
+
+/* Enrolled controls stay beside the signal and share a single rollback path. */
+#inspector .guard-defense select[data-guard] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-weight: 580;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+}
+#inspector .guard-defense :is(.defense-scope, .defense-armed) {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+}
+#inspector .guard-defense li {
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  padding: 8px 0 3px;
+}
+#inspector .guard-defense .defense-armed li {
+  display: flex;
+  justify-content: space-between;
+}
+#inspector .guard-defense .defense-scope .defense-delta {
+  margin-top: 2px;
+}
+#inspector .guard-defense .defense-scope .defense-delta strong {
+  font-size: 14px;
+}
+#inspector .guard-defense .defense-delta small {
+  overflow-wrap: anywhere;
+}
+#inspector .guard-defense {
+  background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+}
+#inspector .guard-defense header small {
+  margin: 0;
+  font-weight: 650;
+}
+#inspector
+  .guard-defense:is([data-phase='active'], [data-phase='armed'], [data-phase='restored'])
+  header
+  small {
+  color: var(--accent);
+}
+#inspector .guard-defense :is(.defense-delta, footer) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+#inspector .guard-defense .defense-delta strong {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+#inspector .guard-defense footer {
+  border-top: 1px solid var(--line);
+  padding-top: 7px;
+}
+#inspector .guard-defense a {
+  font-size: 11.5px;
+  color: var(--accent);
+  font-weight: 580;
+}
+#inspector .guard-defense p {
+  font-weight: 450;
+}
+#inspector .guard-defense [role='alert'] {
+  border-left: 3px solid #e08b38;
+  padding-left: 8px;
+}
+#inspector .defense-review {
+  padding-top: 10px;
+}
+#inspector .defense-review label {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+  margin: 10px 0 2px;
+}
+#inspector .defense-review input {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0;
+  accent-color: var(--accent);
+}
+#inspector .guard-controls :is([data-guard='mitigate-confirm'], [data-guard='mitigate-stop']) {
+  color: white;
+  background: #146553;
+}
+#inspector .guard-controls [data-guard='mitigate-apply'] {
+  font-weight: 630;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+#inspector :is(.guard-summary,.guard-intro,.guard-chip,.guard-plans,.guard-review,.guard-controls,
+  .guard-counts,.guard-chart,.guard-confirm,.guard-test,.guard-sources,.guard-locate,.defense-delta,
+  .defense-review,.guard-plans details,.defense-scope li,.guard-hosts button) {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding-inline: 0;
+}
+#inspector :is(.guard-controls,.guard-plans,.guard-counts,.guard-chart,.guard-test,.guard-confirm,.guard-sources) {
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
+  margin: 8px 0;
+}
+#inspector .guard-plans details { padding-block: 6px; }
+#inspector .guard-controls > header { margin: 0 0 10px; }
+#inspector .guard-summary { margin: 12px 0 6px; padding-block: 4px; }
+#inspector .guard-hosts { display:flex; gap: 12px; overflow-x:auto; }
+#inspector .guard-hosts button { width: auto; flex: 0 0 auto; padding: 5px 0; }
+#inspector .guard-hosts button[aria-pressed=true] { box-shadow: inset 0 -2px var(--accent); }
+#inspector .defense-review .review-heading {
+  display: grid;
+  padding: 6px 0;
+  background: var(--surface);
+  gap: 4px;
+}
+#inspector .guard-intro > svg { display: none; }
+#inspector .guard-intro h3 { margin-top: 0; font-size: 17px; }
+#inspector .guard-summary strong { color: var(--risk,var(--ink)); }
+#inspector .guard-sources > summary { cursor:pointer; }
+#inspector .guard-scope { margin-block: 4px; }
+#inspector .coverage-line { display:block; margin-bottom: 14px; }
+#inspector :is(.guard-controls,.guard-plans,.guard-confirm,.guard-test,.guard-chart,.guard-summary) button {
+  border-radius: 7px;
+  min-height: 36px;
+  max-width: 100%;
+  white-space: normal;
+}
+#inspector .guard-confirm, #inspector .defense-review, #inspector .guard-review { scroll-margin: 12px; }
+
+#inspector .inspect-title .guard-locate {
+  display:grid;
+  place-items:center;
+  margin:0;
+  padding:0;
+  border:0;
+  font-size:17px;
+  color:var(--muted);
+}
+#inspector .guard-hosts { flex-wrap:nowrap; align-items:center; gap:14px; padding-block:4px; }
+#inspector .guard-hosts small { white-space:nowrap; }
+#inspector .guard-hosts button { max-width:80%; white-space:normal; }
+#inspector .guard-empty-history { margin-block:12px; }
+#inspector .guard-intro { text-align:left; }
+#inspector .guard-review > small,#inspector .review-heading small { display:block; font-size:13px; }
+#inspector .guard-chip { width:100%; text-align:left; display:flex; align-items:center; gap:8px; }
+#inspector .guard-chip b { margin-left:auto; }
+#inspector .guard-controls .review-heading { position:sticky; top:var(--pin,0px); z-index:1; }
+@media (max-height:680px) {
+  #inspector .guard-controls .review-heading { position: static; }
+}
